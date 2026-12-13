@@ -37,7 +37,7 @@ alter publication supabase_realtime add table public.seitenwerk_pages;
 
 *Authentication* → *URL Configuration* → **Redirect URLs** ergänzen:
 
-- die Adresse, unter der Seitenwerk online liegt (z. B. `https://energyplayyt.github.io/seitenwerk/`)
+- die Adresse, unter der Notara online liegt: `https://energyplayyt.github.io/notara/**` (früher `/seitenwerk/`)
 - zum lokalen Testen: `http://localhost:5191/`
 
 ## Wie der Sync funktioniert
