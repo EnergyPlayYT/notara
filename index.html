@@ -1622,7 +1622,7 @@ function pomoTick(){clearTimeout(pmT);const s=pst(),l=pomoLeft();
  if(s.run&&l<=0){const was=s.mode;s.n+=was==='work'?1:0;s.mode=was==='work'?(s.n%4===0?'long':'short'):'work';s.left=PM[s.mode]*60e3;s.run=0;saveCfg();beep();
   notify(was==='work'?'Pause! ☕':'Weiter geht’s! 💪',was==='work'?`${PM[s.mode]} Minuten Pause`:'25 Minuten konzentriert arbeiten','pomo');toast(was==='work'?'Super – Zeit für eine Pause':'Pause vorbei – weiter geht’s')}
  const L=pomoLeft(),mm=String(Math.floor(L/60e3)).padStart(2,'0'),ss=String(Math.floor(L/1e3)%60).padStart(2,'0'),lb={work:'Konzentrieren',short:'Kurze Pause',long:'Lange Pause'}[s.mode];
- $('#focusBtn small').textContent=s.run?`${mm}:${ss}`:'';document.title=s.run?`${mm}:${ss} · ${lb}`:(page(cur)?.title||APP);
+ $('#focusBtn small').textContent=s.run?`${mm}:${ss}`:'';if(s.run)document.title=`${mm}:${ss} · ${lb}`;else if(/^\d\d:\d\d · /.test(document.title))document.title=APP;
  if(!$('#pomo').hidden)$('#pomo').innerHTML=`<div class="pm-${s.mode}"><small>${lb}${s.n?` · ${s.n}× geschafft`:''}</small><b>${mm}:${ss}</b><div><button type="button" data-p="run" aria-label="${s.run?'Pausieren':'Starten'}">${s.run?'⏸':'▶'}</button><button type="button" data-p="reset" aria-label="Zurücksetzen">↺</button><button type="button" data-p="skip" aria-label="Überspringen">⏭</button><button type="button" data-p="x" aria-label="Schließen">×</button></div></div>`;
  if(s.run)pmT=setTimeout(pomoTick,500)}
 $('#pomo').addEventListener('click',e=>{const a=e.target.closest('[data-p]')?.dataset.p,s=pst();if(!a)return;
