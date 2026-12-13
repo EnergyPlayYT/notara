@@ -434,8 +434,63 @@ body.L-phone main,body.L-tab.port main{background:var(--glass-2)}
 @media(max-width:760px){aside#side{background:var(--glass-3)}}
 @media print{body{background:#fff!important;padding:0!important}main{background:#fff!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--side);--glass-2:var(--bg);--glass-3:var(--card)}}
-@media(prefers-reduced-transparency:reduce){:root{--glass:var(--side);--glass-2:var(--bg);--glass-3:var(--card)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body.rt{--glass:var(--side);--glass-2:var(--bg);--glass-3:var(--card)}
+/* ---------- Animationen ---------- */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes sheetIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,18px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes tick{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+@keyframes picIn{from{opacity:0;transform:scale(.7) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes coverIn{from{opacity:.4;filter:saturate(.6)}to{opacity:1;filter:none}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+/* Seitenwechsel */
+.doc.pg-in #title,.doc.pg-in #prog{animation:rise .5s var(--ease) both}
+.doc.pg-in #pic{animation:picIn .55s var(--spring) both}
+#cover.pg-in{animation:coverIn .6s var(--ease) both}
+.doc.pg-in #blocks>*,.doc.pg-in #board,.doc.pg-in #db{animation:rise .5s var(--ease) both}
+.doc.pg-in #blocks>*:nth-child(1){animation-delay:.04s}.doc.pg-in #blocks>*:nth-child(2){animation-delay:.07s}.doc.pg-in #blocks>*:nth-child(3){animation-delay:.10s}
+.doc.pg-in #blocks>*:nth-child(4){animation-delay:.13s}.doc.pg-in #blocks>*:nth-child(5){animation-delay:.16s}.doc.pg-in #blocks>*:nth-child(6){animation-delay:.19s}
+.doc.pg-in #blocks>*:nth-child(7){animation-delay:.22s}.doc.pg-in #blocks>*:nth-child(8){animation-delay:.25s}.doc.pg-in #blocks>*:nth-child(n+9){animation-delay:.28s}
+#view.pg-in>*{animation:rise .5s var(--ease) both}
+#view.pg-in .home>*{animation:rise .5s var(--ease) both}
+#view.pg-in .home>*:nth-child(2){animation-delay:.05s}#view.pg-in .home>*:nth-child(3){animation-delay:.1s}#view.pg-in .home>*:nth-child(4){animation-delay:.14s}
+#view.pg-in .home>*:nth-child(5){animation-delay:.18s}#view.pg-in .home>*:nth-child(6){animation-delay:.22s}#view.pg-in .home>*:nth-child(n+7){animation-delay:.26s}
+#view.pg-in .hcd>*,#view.pg-in .hrec>*,#view.pg-in .grd>*,#view.pg-in .lst>*{animation:rise .5s var(--ease) both}
+#view.pg-in .hcd>*:nth-child(2),#view.pg-in .hrec>*:nth-child(2){animation-delay:.2s}#view.pg-in .hcd>*:nth-child(3),#view.pg-in .hrec>*:nth-child(3){animation-delay:.24s}
+#view.pg-in .hrec>*:nth-child(4){animation-delay:.28s}#view.pg-in .hrec>*:nth-child(5){animation-delay:.32s}#view.pg-in .hrec>*:nth-child(6){animation-delay:.36s}
+/* Schwebende Flächen */
+.pop:not([hidden]){animation:popIn .2s var(--ease) both;transform-origin:top left}
+#pal:not([hidden]),#dlg:not([hidden]){animation:fadeIn .2s ease both}
+#pal:not([hidden])>*,#dlg:not([hidden]) .dbox{animation:popIn .28s var(--spring) both}
+#toast:not([hidden]){animation:toastIn .35s var(--spring) both}
+#pomo:not([hidden]){animation:sheetIn .4s var(--spring) both}
+#cpanel:not([hidden]){animation:sheetIn .3s var(--ease) both}
+#kbar:not([hidden]){animation:sheetIn .25s var(--ease) both}
+#fmt:not([hidden]){animation:popIn .16s var(--ease) both}
+body.L-phone .pop:not([hidden]),body.L-phone #dlg:not([hidden]) .dbox{animation:sheetIn .3s var(--ease) both}
+body.nav #shade{animation:fadeIn .22s ease both}
+aside#side{transition:transform .32s var(--ease)!important}
+/* Bedienelemente */
+.btn,.tb,.qt,.sf button,#tabbar button,.pop button,.hc,.hrec button,.row,.wdg,#kbar button,.qtiles .qt,.dtool button,#pomo button,.vtabs button,.seg button{transition:background-color .18s ease,color .18s ease,transform .18s var(--spring),box-shadow .2s ease,opacity .18s ease}
+.btn:active,.tb:active,.qt:active,.sf button:active,#tabbar button:active,.pop button:active,.hrec button:active,#kbar button:active,.dtool button:active,#pomo button:active,.seg button:active{transform:scale(.94)}
+#tabbar .tbnew:active{transform:scale(.9) rotate(90deg)}
+#tabbar button.on svg{animation:tick .35s var(--spring)}
+.wdg:hover,.hc:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.14)}
+.wdg:active,.hc:active{transform:scale(.98)}
+.qtiles .qt:hover svg{transform:translateY(-1px) scale(1.08)}.qtiles .qt svg{transition:transform .25s var(--spring)}
+.sfrow #newDoc svg{transition:transform .3s var(--spring)}.sfrow #newDoc:hover svg{transform:rotate(90deg)}
+.blk .ck:checked,.hdue input:checked{animation:tick .3s var(--spring)}
+.blk.done .ed{transition:opacity .3s ease,color .3s ease}
+.prg i{transition:width .6s var(--ease)!important}
+#lockb:not([hidden]){animation:popIn .25s var(--spring)}
+.tw svg{transition:transform .25s var(--ease)!important}
+#acc .lv:not(.err):not(.off){box-shadow:0 0 0 0 color-mix(in srgb,var(--grn) 60%,transparent);animation:livePulse 2.4s ease-out infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--grn) 55%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+.drawb img,.img img{transition:transform .3s var(--ease)}
+body.rm *,body.rm *::before,body.rm *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -635,7 +690,8 @@ function go(id,nh){setTimeout(updTab,0);if(!nh&&!RO&&!GUEST&&(id!==cur||vw))try{
 
 /* ---------- page ---------- */
 const VT={trash:'Papierkorb',cal:'Kalender',tag:'Tag',hist:'Versionsverlauf',learn:'Lernkarten',set:'Einstellungen',search:'Suche',home:'Heute'};
-function rPage(){const isV=!!vw;{const pp=page(cur);document.body.classList.toggle('locked',!isV&&!!pp?.locked);$('#lockb').hidden=isV||!pp?.locked;$('#title').contentEditable=RO||(!isV&&pp?.locked)?'false':'true'}$('#view').hidden=!isV;$('.doc').hidden=isV;$('#cover').hidden=isV;$('#fav').hidden=isV;$('#more').hidden=isV;$('#meta').hidden=isV;
+let pgKey='';function pgAnim(isV){const k=isV?'v:'+vw.k+':'+(vw.a||''):'p:'+cur;if(k===pgKey)return;pgKey=k;const els=isV?[$('#view')]:[$('.doc'),$('#cover')];els.forEach(d=>{d.classList.remove('pg-in');void d.offsetWidth;d.classList.add('pg-in');clearTimeout(d._pt);d._pt=setTimeout(()=>d.classList.remove('pg-in'),900)})}
+function rPage(){const isV=!!vw;setTimeout(()=>pgAnim(isV),0);{const pp=page(cur);document.body.classList.toggle('locked',!isV&&!!pp?.locked);$('#lockb').hidden=isV||!pp?.locked;$('#title').contentEditable=RO||(!isV&&pp?.locked)?'false':'true'}$('#view').hidden=!isV;$('.doc').hidden=isV;$('#cover').hidden=isV;$('#fav').hidden=isV;$('#more').hidden=isV;$('#meta').hidden=isV;
  if(isV){$('#crumbs').innerHTML=`<a href="#" data-v="1">${esc(VT[vw.k])}</a>`;return rView()}
  const p=page(cur);const ch=[];let c=p;while(c){ch.unshift(c);c=page(c.parent)}
  $('#crumbs').innerHTML=ch.map(x=>`<a href="#" data-id="${esc(x.id)}">${esc(x.title||'Ohne Titel')}</a>`).join('<span>/</span>');
@@ -1267,6 +1323,8 @@ function setView(){const th=cfg.theme||'',inst=!!instEv,standalone=matchMedia('(
  <div class="setr"><span>Design<small>Hell, dunkel oder wie dein Gerät eingestellt ist</small></span><div class="seg" role="group" aria-label="Design">${[['','System'],['light','Hell'],['dark','Dunkel']].map(([k,l])=>`<button type="button" data-th="${k}" class="${th===k?'on':''}" aria-pressed="${th===k}">${l}</button>`).join('')}</div></div>
  <div class="setr"><span>Akzentfarbe<small>Für Links, Markierungen und Buttons</small></span><div class="sw">${ACCS.map(c=>`<button type="button" data-acc="${c}" class="${(cfg.acc||'#0a5cff')===c?'on':''}" style="background:${c}" aria-label="Farbe ${c}"></button>`).join('')}</div></div>
  <div class="setr"><span>Ansicht<small>Automatisch passend zum Gerät – oder fest Handy, Tablet oder Computer</small></span><div class="seg" role="group" aria-label="Ansicht">${[['','Auto'],['phone','Handy'],['tab','Tablet'],['desk','Computer']].map(([k,l])=>`<button type="button" data-lay="${k}" class="${(cfg.lay||'')===k?'on':''}" aria-pressed="${(cfg.lay||'')===k}">${l}</button>`).join('')}</div></div>
+ <div class="setr"><span>Animationen<small>Weiche Übergänge beim Öffnen von Seiten, Menüs und Fenstern</small></span><div class="seg" role="group" aria-label="Animationen">${[['','An'],['sys','Wie System'],['off','Aus']].map(([k,l])=>`<button type="button" data-mo="${k}" class="${(cfg.motion||'')===k?'on':''}" aria-pressed="${(cfg.motion||'')===k}">${l}</button>`).join('')}</div></div>
+ <div class="setr"><span>Glas-Effekt<small>Durchscheinende, leicht verschwommene Flächen</small></span><div class="seg" role="group" aria-label="Glas-Effekt">${[['','An'],['sys','Wie System'],['off','Aus']].map(([k,l])=>`<button type="button" data-gl="${k}" class="${(cfg.glass||'')===k?'on':''}" aria-pressed="${(cfg.glass||'')===k}">${l}</button>`).join('')}</div></div>
  <h2 class="sh">Start</h2>
  <div class="setr"><span>Beim Öffnen zeigen<small>Startseite „Heute“ oder die zuletzt geöffnete Seite</small></span><div class="seg" role="group" aria-label="Beim Öffnen">${[['','Heute'],['last','Letzte Seite']].map(([k,l])=>`<button type="button" data-st="${k}" class="${(cfg.start||'')===k?'on':''}" aria-pressed="${(cfg.start||'')===k}">${l}</button>`).join('')}</div></div>
  <div class="setr"><span>Vorlese-Tempo<small>Für „Vorlesen“ im Seitenmenü</small></span><div class="seg" role="group" aria-label="Tempo">${[[.8,'Langsam'],[1,'Normal'],[1.25,'Schnell']].map(([k,l])=>`<button type="button" data-rt="${k}" class="${(cfg.rate||1)===k?'on':''}" aria-pressed="${(cfg.rate||1)===k}">${l}</button>`).join('')}</div></div>
@@ -1282,6 +1340,8 @@ function setView(){const th=cfg.theme||'',inst=!!instEv,standalone=matchMedia('(
 $('#view').addEventListener('click',async e=>{if(vw?.k!=='set')return;const t=e.target.closest('button');if(!t)return;
  if(t.dataset.th!==undefined){cfg.theme=t.dataset.th||undefined;saveCfg();applyCfg();return setView()}
  if(t.dataset.acc){cfg.acc=t.dataset.acc;saveCfg();applyCfg();return setView()}
+ if(t.dataset.mo!==undefined){cfg.motion=t.dataset.mo||undefined;saveCfg();applyLayout();return setView()}
+ if(t.dataset.gl!==undefined){cfg.glass=t.dataset.gl||undefined;saveCfg();applyLayout();return setView()}
  if(t.dataset.lay!==undefined){cfg.lay=t.dataset.lay||undefined;saveCfg();applyLayout();return setView()}
  if(t.dataset.st!==undefined){cfg.start=t.dataset.st||undefined;saveCfg();return setView()}
  if(t.dataset.rt){cfg.rate=+t.dataset.rt;saveCfg();return setView()}
@@ -1860,7 +1920,7 @@ function printPage(){hide();if(vw)return toast('Öffne zuerst eine Seite');toast
 const coarse=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1&&!matchMedia('(pointer:fine)').matches;
 function layoutKind(){if(cfg.lay)return cfg.lay;const w=innerWidth;if(w<=760)return'phone';if(coarse()&&w<=1400)return'tab';return'desk'}
 function drawerMode(){const b=document.body.classList;return b.contains('L-phone')||(b.contains('L-tab')&&b.contains('port'))||innerWidth<=760}
-function applyLayout(){const k=layoutKind(),b=document.body.classList;b.toggle('L-phone',k==='phone');b.toggle('L-tab',k==='tab');b.toggle('L-desk',k==='desk');
+function applyLayout(){const k=layoutKind(),b=document.body.classList;const sys=q=>matchMedia(q).matches;b.toggle('rm',cfg.motion==='off'||(cfg.motion==='sys'&&sys('(prefers-reduced-motion: reduce)')));b.toggle('rt',cfg.glass==='off'||(cfg.glass==='sys'&&sys('(prefers-reduced-transparency: reduce)')));b.toggle('L-phone',k==='phone');b.toggle('L-tab',k==='tab');b.toggle('L-desk',k==='desk');
  b.toggle('port',innerHeight>innerWidth);b.toggle('coarse',k!=='desk'||coarse());b.toggle('sidex',!!cfg.sidex&&!drawerMode());if(!drawerMode())b.remove('nav');
  $('#tabbar').hidden=!(k==='phone'||(k==='tab'&&innerHeight>innerWidth));$('#nav').title=drawerMode()?'Seiten':'Seitenleiste ein-/ausblenden';updTab();kbarPos()}
 $('#main').addEventListener('scroll',()=>$('#main').classList.toggle('scrolled',$('#main').scrollTop>8),{passive:true});
