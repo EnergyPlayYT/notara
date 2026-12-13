@@ -346,6 +346,89 @@ body.L-phone .hq .btn{flex:1 1 40%}
 body.L-phone .lst{grid-template-columns:repeat(3,1fr)}
 body.L-phone .drawb .dtool{position:sticky;top:52px;z-index:3}
 body.L-tab .drawb .dtool{position:sticky;top:48px;z-index:3}
+/* ---------- Glas-Design ---------- */
+:root{
+ --wall-a:light-dark(#eef1f7,#07090d);--wall-b:light-dark(#f7f4fb,#0c0f16);
+ --glass:light-dark(rgba(255,255,255,.62),rgba(28,32,42,.55));
+ --glass-2:light-dark(rgba(255,255,255,.80),rgba(24,28,37,.78));
+ --glass-3:light-dark(rgba(255,255,255,.92),rgba(30,35,46,.92));
+ --edge:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.09));
+ --hair:light-dark(rgba(20,24,40,.08),rgba(255,255,255,.07));
+ --line:light-dark(rgba(20,24,40,.09),rgba(255,255,255,.08));
+ --hov:light-dark(rgba(20,24,40,.055),rgba(255,255,255,.065));
+ --shadow:0 1px 0 var(--edge) inset,0 10px 40px light-dark(rgba(30,40,80,.10),rgba(0,0,0,.45));
+ --blur:saturate(180%) blur(28px);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,Figtree,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em;
+ background:radial-gradient(60vw 60vw at 0% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),
+  radial-gradient(50vw 50vw at 100% 100%,color-mix(in srgb,#b44cff 16%,transparent),transparent 60%),
+  radial-gradient(40vw 40vw at 85% 10%,color-mix(in srgb,#00c2a8 12%,transparent),transparent 60%),
+  linear-gradient(160deg,var(--wall-a),var(--wall-b));background-attachment:fixed}
+aside#side{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-right:1px solid var(--hair)}
+main{background:var(--glass-2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.top{background:transparent;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-bottom:1px solid transparent;transition:border-color .2s}
+main.scrolled .top{background:color-mix(in srgb,var(--glass-2) 70%,transparent);border-bottom-color:var(--hair)}
+@media(min-width:761px){
+ body.L-desk,body.L-tab:not(.port){padding:10px;gap:10px}
+ body.L-desk aside#side,body.L-tab:not(.port) aside#side{border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow)}
+ body.L-desk main,body.L-tab:not(.port) main{border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow)}
+ body.L-desk .top,body.L-tab:not(.port) .top{border-radius:20px 20px 0 0}
+}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 18%,transparent) transparent}
+/* Seitenleiste */
+.ws{padding:16px 16px 10px;font-size:16px;letter-spacing:-.01em}
+.ws b{border-radius:9px;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#b44cff));color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 35%,transparent)}
+.sr{background:var(--hov);border-radius:11px;margin:4px 12px 8px}
+.sf{border-top:0;padding:6px 10px}
+.sf button{border-radius:10px;min-height:38px;color:var(--ink);opacity:.82}.sf button:hover{opacity:1}
+.sf.qa svg{color:var(--acc)}
+.kbd{margin-left:auto;font-size:11px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+body.coarse .kbd{display:none}
+.qtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.qtiles .qt{flex-direction:column;justify-content:center;gap:4px;min-height:62px;padding:8px 4px;background:var(--hov);border-radius:14px;font-size:12px;font-weight:600;opacity:1;position:relative}
+.qtiles .qt svg{width:20px;height:20px}.qtiles .qt:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.qtiles .qt small{position:absolute;top:4px;right:6px;margin:0!important;font-size:10px!important;color:var(--acc);font-weight:700}
+#tree{padding:2px 8px 12px}#tree h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:16px 8px 6px}
+.row{border-radius:9px}.row.on{background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--ink)}
+.ic{border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.sfrow{display:flex;gap:4px;align-items:center}
+.sfrow #newDoc{flex:1;background:var(--acc);color:#fff;opacity:1;font-weight:600;justify-content:center;box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 30%,transparent)}
+.sfrow #newDoc:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
+.sfrow .ib{width:40px;flex:none;justify-content:center;padding:0;position:relative}
+.sfrow .ib small{position:absolute;top:2px;right:2px;margin:0!important;font-size:10px!important;font-weight:700}
+.sfrow .ib small:empty{display:none}
+#acc{border-top:1px solid var(--hair);border-radius:12px;opacity:1}
+/* Inhalt */
+#cover{margin:0;border-radius:0}
+#pic{border-color:transparent;box-shadow:0 8px 24px rgba(0,0,0,.18),0 0 0 4px color-mix(in srgb,var(--glass-2) 90%,transparent);border-radius:20px}
+#title{letter-spacing:-.025em}
+.tb{border-radius:10px}
+.btn{border-radius:11px;border-color:var(--line);background:var(--hov)}.btn:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.btn.pri{box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 30%,transparent)}
+.t-callout{background:color-mix(in srgb,var(--acc) 8%,var(--hov));border-radius:14px}
+.wdg,.hc,.grd div,.lst div,.fileb,.drawb,.thr,.dbcard,.gal>*{border-color:var(--line)!important;background:var(--glass)!important;border-radius:16px!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tw2{border-color:var(--line);border-radius:14px;background:var(--glass)}#db th{background:var(--hov)}
+.hrec button,.htt div{border-radius:12px}
+.prg{background:var(--hov)}
+.drawb .dtool{background:var(--glass-3);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+/* Schwebende Flächen */
+.pop,#pal>*,.dbox,#cpanel,#fmt,#pomo,#kbar,#tabbar,#toast{-webkit-backdrop-filter:var(--blur)!important;backdrop-filter:var(--blur)!important}
+.pop{background:var(--glass-3);border:1px solid var(--edge);border-radius:16px;box-shadow:var(--shadow)}
+.pop button{border-radius:9px}
+#pal{background:rgba(0,0,0,.22)}#pal>*{background:var(--glass-3)!important;border:1px solid var(--edge)!important;border-radius:18px!important;box-shadow:var(--shadow)}
+#dlg{background:rgba(0,0,0,.25)}.dbox{background:var(--glass-3);border-color:var(--edge);border-radius:20px;box-shadow:var(--shadow)}
+#cpanel{background:var(--glass-3)}
+#toast{background:color-mix(in srgb,var(--ink) 82%,transparent);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#fmt{background:color-mix(in srgb,var(--ink) 85%,transparent);border-radius:12px}
+#pomo{background:var(--glass-3);border-color:var(--edge);border-radius:20px;box-shadow:var(--shadow)}
+#kbar{background:var(--glass-3);border-top:1px solid var(--hair)}
+body.L-phone #tabbar:not([hidden]),body.L-tab.port #tabbar:not([hidden]){background:var(--glass-3);border-top:1px solid var(--hair)}
+body.L-phone aside#side,body.L-tab.port aside#side{background:var(--glass-3);border-radius:0 22px 22px 0}
+body.L-phone main,body.L-tab.port main{background:var(--glass-2)}
+@media(max-width:760px){aside#side{background:var(--glass-3)}}
+@media print{body{background:#fff!important;padding:0!important}main{background:#fff!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--side);--glass-2:var(--bg);--glass-3:var(--card)}}
+@media(prefers-reduced-transparency:reduce){:root{--glass:var(--side);--glass-2:var(--bg);--glass-3:var(--card)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -355,18 +438,17 @@ body.L-tab .drawb .dtool{position:sticky;top:48px;z-index:3}
  <label class="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Suchen" autocomplete="off"></label>
  <div class="sf qa">
   <button id="homeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg>Heute</button>
-  <button id="palBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>Suchen & Befehle<small style="margin-left:auto;font-size:13px">Strg+K</small></button>
-  <button id="today" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Tagesnotiz von heute</button>
-  <button id="calBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg>Kalender</button>
+  <button id="palBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>Suchen & Befehle<small class="kbd">Strg K</small></button>
+    <button id="calBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg>Kalender</button>
   <button id="learnBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Lernkarten<small style="margin-left:auto;font-size:13px"></small></button>
-  <button id="focusBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Fokus-Timer<small style="margin-left:auto;font-size:13px"></small></button>
-  <button id="graphBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8.2 7 7.5.6M7 8.3l2.2 7.4M16.5 10l-4.8 6.3"/></svg>Graph-Ansicht</button>
+  
+  <div class="qtiles"><button id="today" type="button" class="qt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Tagesnotiz</span></button><button id="focusBtn" type="button" class="qt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Fokus</span><small style="margin-left:auto;font-size:13px"></small></button><button id="graphBtn" type="button" class="qt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8.2 7 7.5.6M7 8.3l2.2 7.4M16.5 10l-4.8 6.3"/></svg><span>Graph</span></button></div>
  </div>
  <nav id="tree"></nav>
  <div class="sf">
-  <button id="newDoc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Neue Seite</button>
-  <button id="trashBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Papierkorb<small style="margin-left:auto;font-size:13px"></small></button>
-  <button id="setBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einstellungen</button>
+  <div class="sfrow"><button id="newDoc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Neue Seite</button><button id="trashBtn" type="button" class="ib" title="Papierkorb" aria-label="Papierkorb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><small style="margin-left:auto;font-size:13px"></small></button><button id="setBtn" type="button" class="ib" title="Einstellungen" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+  
+  
   <button id="acc" type="button"></button>
  </div>
 </aside>
@@ -1770,6 +1852,7 @@ function drawerMode(){const b=document.body.classList;return b.contains('L-phone
 function applyLayout(){const k=layoutKind(),b=document.body.classList;b.toggle('L-phone',k==='phone');b.toggle('L-tab',k==='tab');b.toggle('L-desk',k==='desk');
  b.toggle('port',innerHeight>innerWidth);b.toggle('coarse',k!=='desk'||coarse());b.toggle('sidex',!!cfg.sidex&&!drawerMode());if(!drawerMode())b.remove('nav');
  $('#tabbar').hidden=!(k==='phone'||(k==='tab'&&innerHeight>innerWidth));$('#nav').title=drawerMode()?'Seiten':'Seitenleiste ein-/ausblenden';updTab();kbarPos()}
+$('#main').addEventListener('scroll',()=>$('#main').classList.toggle('scrolled',$('#main').scrollTop>8),{passive:true});
 function updTab(){const k=vw?.k;document.querySelectorAll('#tabbar [data-tb]').forEach(x=>{const on=x.dataset.tb==='home'?k==='home':x.dataset.tb==='cal'?k==='cal':x.dataset.tb==='search'?k==='search':false;x.classList.toggle('on',on);x.setAttribute('aria-current',on?'page':'false')})}
 $('#tabbar').addEventListener('click',e=>{const t=e.target.closest('[data-tb]')?.dataset.tb;if(!t)return;document.body.classList.remove('nav');
  if(t==='home')openView('home');else if(t==='search')openPal();else if(t==='cal')openView('cal');else if(t==='pages')document.body.classList.add('nav');
