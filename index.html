@@ -17,7 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0}html{background:light-dark(#eef1f7,#07090d);overscroll-behavior:none}body{position:fixed;inset:0;height:auto;overscroll-behavior:none}@supports(height:100dvh){html{height:100dvh}}
 body{display:grid;grid-template-columns:264px minmax(0,1fr);background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:6px}
 button:focus-visible,input:focus-visible,[contenteditable]:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -208,6 +208,9 @@ body.ro{grid-template-columns:minmax(0,1fr)}.ro .blk{margin-left:0!important}
 .hw{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:24px}
 #pomo{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px 14px;min-width:200px}
 #pomo>div{display:flex;flex-direction:column;align-items:center;gap:2px}#pomo small{color:var(--mute);font-size:13px}#pomo b{font-size:40px;font-variant-numeric:tabular-nums;line-height:1.1}
+#fsBtn .fs-off,body.fs #fsBtn .fs-on{display:none}body.fs #fsBtn .fs-off{display:inline}body.fs #fsBtn{color:var(--acc)}
+#pomo .pmt{min-height:0!important;min-width:0!important;padding:0 8px!important;font-size:inherit!important}
+#pomo .pmq{display:flex;gap:4px;margin:4px 0 2px}#pomo .pmq button{min-width:36px!important;min-height:32px!important;font-size:13px!important;font-weight:600;background:var(--hov);padding:0 8px}#pomo .pmq button.on{background:var(--acc);color:#fff}
 #pomo .pm-short b,#pomo .pm-long b{color:var(--grn)}#pomo .pm-work b{color:var(--acc)}#pomo div div{display:flex;gap:4px;margin-top:4px}#pomo button{min-width:40px;min-height:40px;border-radius:10px;font-size:18px}#pomo button:hover{background:var(--hov)}
 .lst{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.lst div{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.lst b{display:block;font-size:28px}.lst small{color:var(--mute);font-size:13px}
 .lbars{display:flex;gap:4px;align-items:flex-end;height:120px;margin:16px 0 6px}.lbars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}.lbars i{display:block;width:100%;min-height:2px;background:var(--acc);border-radius:4px 4px 0 0}.lbars small{font-size:11px;color:var(--mute)}
@@ -460,7 +463,7 @@ body.L-phone main,body.L-tab.port main{background:var(--glass-2)}
   <button id="hb" class="tb" type="button" aria-label="Zurück" title="Zurück (Alt+←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button><button id="hf" class="tb" type="button" aria-label="Vor" title="Vor (Alt+→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg></button><div id="crumbs"></div>
   <span id="meta"></span>
   <button id="lockb" class="tb lockb" type="button" hidden aria-label="Seite ist gesperrt – zum Entsperren klicken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Gesperrt</span></button><button id="fav" class="tb" type="button" aria-label="Favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>
-  <button id="more" class="tb" type="button" aria-label="Seitenoptionen"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+  <button id="fsBtn" class="tb" type="button" aria-label="Vollbild" title="Vollbild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="fs-on" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-off" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button id="more" class="tb" type="button" aria-label="Seitenoptionen"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
  </div>
  <div id="cover"><button id="cov" type="button">Farbe ändern</button></div>
  <div class="doc">
@@ -860,7 +863,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- Schnellsuche & Befehle ---------- */
 const pathOf=p=>{const a=[];let c=page(p.parent);while(c){a.unshift(c.title||'Ohne Titel');c=page(c.parent)}return a.join(' / ')||(p.kind==='board'?'Board':'Seite')};
 const CMDS=[['Neue Seite',()=>newPage(null,'doc')],['Neues Board',()=>newPage(null,'board')],['Neue Datenbank',()=>newPage(null,'db')],['Tagesnotiz von heute',()=>daily()],['Kalender öffnen',()=>openView('cal')],['Papierkorb öffnen',()=>openView('trash')],['Seite teilen',()=>shareMenu()],['Graph-Ansicht öffnen',()=>openGraph()],['Als Markdown kopieren',()=>copyMd()],['Als .md-Datei herunterladen',()=>dlMd()],['Backup aller Seiten herunterladen',()=>dlAll()],['Favorit umschalten',()=>$('#fav').click()],['Unterseite hinzufügen',()=>newPage(cur,'doc')],['Seite löschen',()=>delPage()],
- ['Heute (Startseite)',()=>openView('home')],['Fokus-Timer',()=>pomoOpen(1)],['Seite vorlesen',()=>speakPage()],['Vorlesen stoppen',()=>speechSynthesis?.cancel()],['Als PDF speichern / drucken',()=>printPage()],['Suche mit Filtern (auch PDFs)',()=>openSearch('')],['Seite sperren / entsperren',()=>setLock(!page(cur)?.locked)],['Lernkarten lernen',()=>startLearn('all')],['Einstellungen öffnen',()=>openView('set')],['Versionsverlauf dieser Seite',()=>openView('hist',cur)],['Kommentare öffnen',()=>openCm()],['Importieren (Markdown, Notion, Obsidian, CSV)',()=>$('#imp').click()],
+ ['Heute (Startseite)',()=>openView('home')],['Vollbild ein/aus',()=>toggleFs()],['Fokus-Timer',()=>pomoOpen(1)],['Seite vorlesen',()=>speakPage()],['Vorlesen stoppen',()=>speechSynthesis?.cancel()],['Als PDF speichern / drucken',()=>printPage()],['Suche mit Filtern (auch PDFs)',()=>openSearch('')],['Seite sperren / entsperren',()=>setLock(!page(cur)?.locked)],['Lernkarten lernen',()=>startLearn('all')],['Einstellungen öffnen',()=>openView('set')],['Versionsverlauf dieser Seite',()=>openView('hist',cur)],['Kommentare öffnen',()=>openCm()],['Importieren (Markdown, Notion, Obsidian, CSV)',()=>$('#imp').click()],
  ['Design: hell',()=>{cfg.theme='light';saveCfg();applyCfg()}],['Design: dunkel',()=>{cfg.theme='dark';saveCfg();applyCfg()}],['Design: wie System',()=>{delete cfg.theme;saveCfg();applyCfg()}],['App installieren',()=>installApp()]];
 const pal={items:[],i:0};
 function openPal(){hide();$('#pal').hidden=false;$('#pq').value='';pal.i=0;drawPal();$('#pq').focus()}
@@ -1750,18 +1753,23 @@ $('#view').addEventListener('change',e=>{if(vw?.k!=='home')return;const c=e.targ
 $('#homeBtn').onclick=()=>openView('home');
 
 /* ---------- Fokus-Timer (Pomodoro) ---------- */
-const PM={work:25,short:5,long:15};let pmT=null;
+const PMD={work:25,short:5,long:15};const PM=new Proxy({},{get:(_,k)=>(cfg.pm&&cfg.pm[k])||PMD[k]});let pmT=null;
 const pst=()=>cfg.pomo||(cfg.pomo={mode:'work',left:PM.work*60e3,run:0,n:0});
 function pomoOpen(start){$('#pomo').hidden=false;cfg.pomoOpen=1;const s=pst();if(start&&!s.run){s.run=1;s.end=Date.now()+s.left}saveCfg();pomoTick()}
+function pomoEdit(){const s=pst();formDlg('Fokus-Timer einstellen',[{n:'w',l:'Konzentrieren (Minuten)',t:'number',v:String(PM.work)},{n:'s',l:'Kurze Pause (Minuten)',t:'number',v:String(PM.short)},{n:'l',l:'Lange Pause nach 4 Runden (Minuten)',t:'number',v:String(PM.long)}],v=>{
+ const n=x=>Math.round(parseFloat(String(x).replace(',','.')));const w=n(v.w),sh=n(v.s),lo=n(v.l);if(![w,sh,lo].every(x=>x>=1&&x<=240))return 'Bitte Minuten zwischen 1 und 240 eingeben';
+ cfg.pm={work:w,short:sh,long:lo};if(!s.run)s.left=PM[s.mode]*60e3;saveCfg();if($('#pomo').hidden)pomoOpen();else pomoTick();toast(`Fokus ${w} min · Pause ${sh} min · lange Pause ${lo} min`)})}
 function pomoLeft(){const s=pst();return s.run?Math.max(0,s.end-Date.now()):s.left}
 function pomoTick(){clearTimeout(pmT);const s=pst(),l=pomoLeft();
  if(s.run&&l<=0){const was=s.mode;s.n+=was==='work'?1:0;s.mode=was==='work'?(s.n%4===0?'long':'short'):'work';s.left=PM[s.mode]*60e3;s.run=0;saveCfg();beep();
-  notify(was==='work'?'Pause! ☕':'Weiter geht’s! 💪',was==='work'?`${PM[s.mode]} Minuten Pause`:'25 Minuten konzentriert arbeiten','pomo');toast(was==='work'?'Super – Zeit für eine Pause':'Pause vorbei – weiter geht’s')}
+  notify(was==='work'?'Pause! ☕':'Weiter geht’s! 💪',was==='work'?`${PM[s.mode]} Minuten Pause`:`${PM.work} Minuten konzentriert arbeiten`,'pomo');toast(was==='work'?'Super – Zeit für eine Pause':'Pause vorbei – weiter geht’s')}
  const L=pomoLeft(),mm=String(Math.floor(L/60e3)).padStart(2,'0'),ss=String(Math.floor(L/1e3)%60).padStart(2,'0'),lb={work:'Konzentrieren',short:'Kurze Pause',long:'Lange Pause'}[s.mode];
  $('#focusBtn small').textContent=s.run?`${mm}:${ss}`:'';if(s.run)document.title=`${mm}:${ss} · ${lb}`;else if(/^\d\d:\d\d · /.test(document.title))document.title=APP;
- if(!$('#pomo').hidden)$('#pomo').innerHTML=`<div class="pm-${s.mode}"><small>${lb}${s.n?` · ${s.n}× geschafft`:''}</small><b>${mm}:${ss}</b><div><button type="button" data-p="run" aria-label="${s.run?'Pausieren':'Starten'}">${s.run?'⏸':'▶'}</button><button type="button" data-p="reset" aria-label="Zurücksetzen">↺</button><button type="button" data-p="skip" aria-label="Überspringen">⏭</button><button type="button" data-p="x" aria-label="Schließen">×</button></div></div>`;
+ if(!$('#pomo').hidden)$('#pomo').innerHTML=`<div class="pm-${s.mode}"><small>${lb}${s.n?` · ${s.n}× geschafft`:''}</small>${s.run?`<b>${mm}:${ss}</b>`:`<button type="button" class="pmt" data-p="edit" aria-label="Zeit einstellen" title="Antippen, um die Zeit einzustellen"><b>${mm}:${ss}</b></button>`}${!s.run&&s.mode==='work'?`<div class="pmq">${[15,25,45,60].map(m=>`<button type="button" data-pm="${m}" class="${PM.work===m?'on':''}">${m}</button>`).join('')}<button type="button" data-p="edit">Eigene…</button></div>`:''}<div><button type="button" data-p="run" aria-label="${s.run?'Pausieren':'Starten'}">${s.run?'⏸':'▶'}</button><button type="button" data-p="reset" aria-label="Zurücksetzen">↺</button><button type="button" data-p="skip" aria-label="Überspringen">⏭</button><button type="button" data-p="edit" aria-label="Zeiten einstellen">⚙</button><button type="button" data-p="x" aria-label="Schließen">×</button></div></div>`;
  if(s.run)pmT=setTimeout(pomoTick,500)}
-$('#pomo').addEventListener('click',e=>{const a=e.target.closest('[data-p]')?.dataset.p,s=pst();if(!a)return;
+$('#pomo').addEventListener('click',e=>{const s=pst(),q=e.target.closest('[data-pm]');if(q){cfg.pm={...(cfg.pm||{}),work:+q.dataset.pm};if(!s.run&&s.mode==='work')s.left=PM.work*60e3;saveCfg();return pomoTick()}
+ const a=e.target.closest('[data-p]')?.dataset.p;if(!a)return;
+ if(a==='edit')return pomoEdit();
  if(a==='run'){if(s.run){s.left=pomoLeft();s.run=0}else{s.run=1;s.end=Date.now()+s.left}}
  if(a==='reset'){s.run=0;s.left=PM[s.mode]*60e3}
  if(a==='skip'){s.run=1;s.end=Date.now()}
@@ -1857,8 +1865,14 @@ function updTab(){const k=vw?.k;document.querySelectorAll('#tabbar [data-tb]').f
 $('#tabbar').addEventListener('click',e=>{const t=e.target.closest('[data-tb]')?.dataset.tb;if(!t)return;document.body.classList.remove('nav');
  if(t==='home')openView('home');else if(t==='search')openPal();else if(t==='cal')openView('cal');else if(t==='pages')document.body.classList.add('nav');
  else if(t==='new'){const r=e.target.closest('button').getBoundingClientRect();$('#newDoc').click();const m=$('#pop');if(!m.hidden&&!document.body.classList.contains('L-phone')){m.style.left=Math.max(8,r.left+r.width/2-130)+'px';m.style.top=Math.max(8,r.top-m.offsetHeight-8)+'px'}}});
-addEventListener('resize',()=>{clearTimeout(applyLayout.t);applyLayout.t=setTimeout(applyLayout,120)});
+const relayout=()=>{clearTimeout(applyLayout.t);applyLayout.t=setTimeout(applyLayout,120)};addEventListener('resize',relayout);addEventListener('orientationchange',relayout);new ResizeObserver(relayout).observe(document.body);['(max-width:760px)','(orientation:portrait)'].forEach(q=>matchMedia(q).addEventListener?.('change',relayout));
 matchMedia('(pointer:coarse)').addEventListener?.('change',applyLayout);
+/* Vollbild */
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const fsOk=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+async function toggleFs(){try{if(fsEl())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);else await (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement,{navigationUI:'hide'})}catch(e){toast('Vollbild wird hier nicht unterstützt')}}
+function updFs(){const on=!!fsEl();document.body.classList.toggle('fs',on);$('#fsBtn').setAttribute('aria-label',on?'Vollbild beenden':'Vollbild');$('#fsBtn').title=on?'Vollbild beenden':'Vollbild';$('#fsBtn').setAttribute('aria-pressed',on)}
+$('#fsBtn').hidden=!fsOk;$('#fsBtn').onclick=toggleFs;['fullscreenchange','webkitfullscreenchange'].forEach(t=>document.addEventListener(t,()=>{updFs();relayout()}));
 /* Wischen: vom linken Rand öffnet die Seitenleiste, nach links schließt sie */
 let swp=null;
 document.addEventListener('touchstart',e=>{if(!drawerMode()||e.touches.length!==1)return;const t=e.touches[0],open=document.body.classList.contains('nav');
