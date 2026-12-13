@@ -756,7 +756,7 @@ $('#blocks').addEventListener('drop',e=>{if(dragB)return;const f=[...(e.dataTran
 /* ---------- Teilen ---------- */
 const SH='seitenwerk_shares';
 const shareUrl=p=>`${location.origin}${location.pathname}?s=${p.share}`;
-async function pushShare(p,loud){if(!sb||!user||!p.share)return;const {error}=await sb.from(SH).upsert({token:p.share,user_id:user.id,page_id:p.id,data:outP(p),updated:p.updated});
+async function pushShare(p,loud){if(!sb||!user||!p.share)return;const {error}=await sb.from(SH).upsert({token:p.share,user_id:user.id,page_id:p.id,data:outP(p),updated:Math.round(p.updated)});
  if(error&&loud)toast('Teilen fehlgeschlagen: '+error.message);return !error}
 function shareMenu(){const p=page(cur),r=$('#more').getBoundingClientRect();
  if(!hosted()||!user)return toast('Zum Teilen bitte zuerst unten links mit Google anmelden');
@@ -820,10 +820,10 @@ async function syncNow(manual){
    for(const r of rows){if(!r.data)continue;const np={...r.data,id:r.id,updated:r.updated,_synced:r.updated},j=st.pages.findIndex(x=>x.id===r.id);
     if(j>-1)st.pages[j]=np;else st.pages.push(np);changed=1}}
   const tombs=st.tombs||[];
-  if(tombs.length){const {error}=await sb.from(TB).upsert(tombs.map(t=>({user_id:user.id,id:t.id,data:null,deleted:true,updated:t.at})),{onConflict:'user_id,id'});if(error)throw error;st.tombs=[]}
+  if(tombs.length){const {error}=await sb.from(TB).upsert(tombs.map(t=>({user_id:user.id,id:t.id,data:null,deleted:true,updated:Math.round(t.at)})),{onConflict:'user_id,id'});if(error)throw error;st.tombs=[]}
   const push=st.pages.filter(p=>(!p._synced||p.updated>p._synced)&&!((remote.get(p.id)?.updated||0)>=p.updated));
   for(let i=0;i<push.length;i+=20){const part=push.slice(i,i+20);
-   const {error}=await sb.from(TB).upsert(part.map(p=>({user_id:user.id,id:p.id,data:outP(p),deleted:false,updated:p.updated})),{onConflict:'user_id,id'});if(error)throw error;
+   const {error}=await sb.from(TB).upsert(part.map(p=>({user_id:user.id,id:p.id,data:outP(p),deleted:false,updated:Math.round(p.updated)})),{onConflict:'user_id,id'});if(error)throw error;
    part.forEach(p=>p._synced=p.updated);for(const p of part)if(p.share)await pushShare(p)}
   lastSync=Date.now();if(manual)toast('Alles synchronisiert');
  }catch(e){syncErr=e?.message||String(e);if(manual)toast('Sync-Fehler: '+syncErr);console.warn('sync',e)}
