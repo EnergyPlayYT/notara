@@ -47,3 +47,22 @@ alter publication supabase_realtime add table public.seitenwerk_pages;
 - Gelöschte Seiten werden als „deleted“ markiert, damit sie auch auf anderen Geräten verschwinden.
 - Ohne Anmeldung bleibt alles nur im Browser gespeichert.
 - In der claude.ai-Vorschau geht der Login nicht (dort sind Verbindungen zu fremden Servern gesperrt) – nur in der online gehosteten Version.
+
+## Bilder und Teilen (bereits eingerichtet)
+
+```sql
+create table if not exists public.seitenwerk_shares (
+  token text primary key,
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  page_id text not null, data jsonb, updated bigint not null);
+alter table public.seitenwerk_shares enable row level security;
+-- Policies: select/insert/update/delete nur für auth.uid() = user_id
+create or replace function public.seitenwerk_get_share(t text) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select jsonb_build_object('data', data, 'updated', updated) from public.seitenwerk_shares where token = t $$;
+grant execute on function public.seitenwerk_get_share(text) to anon, authenticated;
+
+insert into storage.buckets (id, name, public, file_size_limit) values ('seitenwerk','seitenwerk',true,5242880)
+on conflict (id) do nothing;
+-- Policies auf storage.objects: hochladen/löschen nur im eigenen Ordner (<user-id>/...)
+```
